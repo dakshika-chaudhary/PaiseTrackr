@@ -7,13 +7,17 @@ import authRouter from './routes/authRouter.ts';
 import protectedRoute from './routes/protected.ts';
 import transactionRouter from './routes/transactionRouter.ts';
 import smsParserRoutes from './routes/smsParserRoutes.ts';
+import expenseCategoryRouter from "./routes/expenceCategoryRouter.ts";
+
 dotenv.config();
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 app.use('/api', protectedRoute);
 app.use('/api/transactions',transactionRouter)
 app.use('/api/sms',smsParserRoutes);
+app.use('/api/categories',expenseCategoryRouter);
 
 const PORT = process.env.PORT || 5000;
 
